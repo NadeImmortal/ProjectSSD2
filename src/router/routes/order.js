@@ -1,4 +1,7 @@
 'use strict';
+
+
+
 var fs = require('fs')
 module.exports = (app,db) => {
     //https://github.com/BRIKEV/express-jsdoc-swagger
@@ -24,47 +27,45 @@ module.exports = (app,db) => {
      */
 
      app.get('/v1/beer-pic/', (req, res) => {
-    // 1. Validate input exists
-    const filename = req.query.picture;
-    if (!filename) {
+    // 1. Get the requested image identifier
+    const requestedImage = req.query.picture;
+    if (!requestedImage) {
         return res.status(400).json({ error: 'Picture parameter is required' });
     }
 
-    // 2. Prevent path traversal attacks - more comprehensive
-    // Check for any directory traversal attempts
     const path = require('path');
-    const normalized = path.normalize(filename);
-    
-    if (normalized !== filename || 
-        filename.includes('..') || 
-        filename.includes('/') || 
-        filename.includes('\\')) {
-        return res.status(400).json({ error: 'Invalid filename' });
-    }
+    const fs = require('fs');
 
-    // 3. Restrict to allowed image extensions
-    const allowedExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.webp'];
-    const ext = path.extname(filename).toLowerCase();
-    if (!allowedExtensions.includes(ext)) {
+    // 2. Create a SAFE MAPPING of allowed images instead of using user input
+    // This is the key security fix - no user input in file paths!
+    const imageMap = {
+        'beer1': 'beer1.jpg',
+        'beer2': 'beer2.jpg', 
+        'beer3': 'beer3.jpg',
+        'ipa': 'ipa-beer.png',
+        'stout': 'stout-beer.jpg',
+        'lager': 'lager-beer.jpg',
+        'ale': 'ale-beer.png'
+    };
+
+    // 3. Check if requested image exists in our mapping
+    if (!imageMap[requestedImage]) {
         return res.status(400).json({ 
-            error: 'Invalid file type', 
-            allowed: allowedExtensions 
+            error: 'Image not found in allowed list',
+            allowedImages: Object.keys(imageMap)
         });
     }
 
-    // 4. Use a filename whitelist or mapping instead of direct user input
-    // This is the key fix: don't use user input in path.join()
+    // 4. Get the safe filename from our mapping (not user input!)
+    const safeFilename = imageMap[requestedImage];
     
-    // Define a safe base directory
+    // 5. Define safe base directory
     const uploadsDir = path.resolve(__dirname, '../../../uploads');
     
-    // Create a mapping or use only the basename
-    const safeFilename = path.basename(filename); // Gets only the filename part
-    
-    // Construct path WITHOUT using user input in path.join
+    // 6. Construct path using ONLY the mapped filename
     const safePath = path.join(uploadsDir, safeFilename);
     
-    // Additional safety: validate the constructed path
+    // 7. Validate the constructed path
     const normalizedSafePath = path.normalize(safePath);
     
     // Ensure the path stays within uploads directory
@@ -72,20 +73,23 @@ module.exports = (app,db) => {
         return res.status(400).json({ error: 'Invalid file path' });
     }
 
-    // 5. Check if file exists
-    const fs = require('fs');
+    // 8. Check if file exists
     if (!fs.existsSync(normalizedSafePath)) {
-        return res.status(404).json({ error: 'File not found' });
+        return res.status(404).json({ 
+            error: 'Image file not found on server',
+            filename: safeFilename
+        });
     }
 
-    // 6. Read and send file
+    // 9. Read and send file
     fs.readFile(normalizedSafePath, (err, data) => {
         if (err) {
             console.error('File read error:', err);
             return res.status(500).json({ error: 'Error reading file' });
         }
 
-        // Set content type
+        // Set content type based on file extension
+        const ext = path.extname(safeFilename).toLowerCase();
         const mimeTypes = {
             '.jpg': 'image/jpeg',
             '.jpeg': 'image/jpeg',
@@ -113,29 +117,36 @@ app.get('/v1/search/:filter/:query', async (req, res) => {
         const filter = req.params.filter;
         const query = req.params.query;
 
-        // 1. Validate filter parameter
-        const allowedFilters = ['id', 'name', 'brewery', 'style', 'abv', 'ibu', 'color'];
-        if (!allowedFilters.includes(filter)) {  // ADDED ! (NOT operator)
+        // 1. Define allowed filters and their Sequelize query mappings
+        const filterMap = {
+            'id': { id: query },
+            'name': { name: query },
+            'brewery': { brewery: query },
+            'style': { style: query },
+            'abv': { abv: query },
+            'ibu': { ibu: query },
+            'color': { color: query }
+        };
+
+        // 2. Check if filter is allowed
+        if (!filterMap[filter]) {
             return res.status(400).json({
                 error: 'Invalid filter parameter',
-                allowed: allowedFilters
+                allowed: Object.keys(filterMap)
             });
         }
 
-        // 2. Use Sequelize query with proper parameterization
-        // and use parameterization only for the value
-        const sql = `SELECT * FROM beers WHERE ${filter} = ?`;
-        const result = await db.sequelize.query(sql, {
-            replacements: [query],
-            type: db.Sequelize.QueryTypes.SELECT
+        // 3. Use the predefined where clause (no dynamic property assignment)
+        const result = await db.beer.findAll({
+            where: filterMap[filter]
         });
         
         res.status(200).json(result);
     } catch (error) {
-        console.error('SQL Error:', error);
+        console.error('Database error:', error);
         res.status(500).json({
             error: 'Database query failed',
-            message: process.env.NODE_ENV === 'development' ? error.message : 'Internal server error'  
+            message: process.env.NODE_ENV === 'development' ? error.message : 'Internal server error'
         });
     }
 });

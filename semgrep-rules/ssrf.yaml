@@ -1,0 +1,20 @@
+rules:
+  - id: flexible-ssrf-check
+    languages: [javascript]
+    message: "Potential SSRF: Server-side request is using a user-controlled URL without validation."
+    severity: ERROR
+    patterns:
+      - pattern-either:
+        - pattern: "axios.get($URL, ...)"
+        - pattern: "axios.post($URL, ...)"
+        - pattern: "axios($URL, ...)"
+        - pattern: "request($URL, ...)"
+        - pattern: "fetch($URL, ...)"
+        - pattern: "http.get($URL, ...)"
+        - pattern: "https.get($URL, ...)"
+      - pattern-inside: |
+          $REQ = req.$SOURCE;
+          ...
+      - metavariable-regex:
+          metavariable: $URL
+          regex: ".*$REQ.*"

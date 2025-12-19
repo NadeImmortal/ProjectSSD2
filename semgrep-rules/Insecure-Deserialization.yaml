@@ -1,0 +1,13 @@
+rules:
+  - id: insecure-deserialization-check
+    languages: [javascript]
+    message: "Critical: Insecure Deserialization detected. Untrusted data being deserialized can lead to RCE."
+    severity: ERROR
+    pattern-either:
+      
+      - pattern: "require('node-serialize').unserialize($DATA)"
+      - pattern: "serialize.unserialize($DATA)"
+      
+      - pattern: "require('serialize-to-js').deserialize($DATA)"
+     
+      - pattern: "eval('(' + $DATA + ')')"

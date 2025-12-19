@@ -1,5 +1,5 @@
-'user strict';
-
+'use strict';
+const crypto = require('crypto');
 const express = require('express'),
     //morgan = require('morgan'),
     config = require('./config'),
@@ -34,31 +34,29 @@ app.use(bodyParser.json());
 var cookieParser = require('cookie-parser');
 
 var session = require('express-session');
-const SessionCookie =  {
-  secure: false,
-  httpOnly: false,
-  sameSite: "lax",
-  maxAge: 1000 * 60 * 60 * 60 * 24 * 2//2 day
-} 
-app.use(session({
-  genid:function(req){
-    if ( (req.session) && (req.session.uid) ) {
-      return req.session.uid + "_" + 123;
-      //    return new Date().getTime().toString();
 
+app.use(session({
+  genid: function(req) {
+    if (req.session && req.session.uid) {
+      return req.session.uid + "_" + crypto.randomBytes(16).toString('hex');
     } else {
-      return new Date().getTime().toString();
+      return crypto.randomBytes(32).toString('hex');
     }
   },
-  //secret for production: 'H4rDC0Dead',
-  resave: false, //forces the session to be saved back to store
-  httpOnly: false,
-  name:'sessionID',
-  secret: 'SuperSecret',
-  secure:false,
-  saveUninitialized: true,
-  cookie: SessionCookie
-}))
+  secret: process.env.SESSION_SECRET || crypto.randomBytes(64).toString('hex'),
+  resave: false,
+  saveUninitialized: false,
+  name: 'sessionID',
+  cookie: {
+    secure: process.env.NODE_ENV === 'production',
+    httpOnly: true,
+    sameSite: 'strict',
+    maxAge: 1000 * 60 * 60 * 24 * 2,
+    domain: process.env.COOKIE_DOMAIN || 'localhost',
+    path: '/',
+    expires: new Date(Date.now() + 1000 * 60 * 60 * 24 * 2) // 2 days from now
+  }
+}));
 app.use(cookieParser());
 
 router(app, db);

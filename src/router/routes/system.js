@@ -22,26 +22,42 @@ module.exports = (app, db) => {
      * @param {string} brand.path.required - the beer brand you want to test
      */
     app.get('/v1/status/:brand', (req, res) => {
-        const axios = require('axios');
-        const brand = encodeURIComponent(req.params.brand);
-        const url = `https://letmegooglethat.com/?q=${brand}`;
-        
-        axios.get(url, { 
-            timeout: 5000,
-            headers: {
-                'User-Agent': 'Mozilla/5.0 (Security Test)'
-            }
-        })
-        .then(response => {
-            // Escape HTML to prevent XSS
-            const safeOutput = escapeHtml(response.data);
-            res.send(safeOutput);
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            res.status(500).send('Error occurred while checking status');
+    const axios = require('axios');
+    const brand = encodeURIComponent(req.params.brand);
+    
+    // Create a safe mapping of allowed brands
+    const brandMap = {
+        'budweiser': 'https://www.budweiser.com',
+        'heineken': 'https://www.heineken.com', 
+        'guinness': 'https://www.guinness.com',
+        'corona': 'https://www.corona.com'
+    };
+    
+    // Check if brand exists in our mapping
+    const normalizedBrand = req.params.brand.toLowerCase();
+    if (!brandMap[normalizedBrand]) {
+        return res.status(400).json({ 
+            error: 'Brand not supported',
+            supportedBrands: Object.keys(brandMap)
         });
+    }
+    
+    // Use the mapped URL instead of constructing from user input
+    axios.get(brandMap[normalizedBrand], { 
+        timeout: 5000,
+        headers: {
+            'User-Agent': 'Mozilla/5.0 (Security Test)'
+        }
+    })
+    .then(response => {
+        const safeOutput = escapeHtml(response.data);
+        res.send(safeOutput);
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        res.status(500).send('Error occurred while checking status');
     });
+});
 
     //redirect user to brand
     /**
@@ -51,57 +67,32 @@ module.exports = (app, db) => {
      * @tags system
      * @param {string} url.query.required - the beer brand you want to redirect to
      */
-    app.get('/v1/redirect/', (req, res, next) => {
+app.get('/v1/redirect/', (req, res, next) => {
     const url = req.query.url;
     
     if (!url) {
         return res.status(400).json({ error: 'URL parameter is required' });
     }
     
-    try {
-        // Parse the URL to validate it
-        const parsedUrl = new URL(url);
-        
-        // Whitelist allowed domains (adjust as needed)
-        const allowedDomains = [
-            'example.com',
-            'beercompany.com',
-            'trustedsite.com'
-        ];
-        
-        // Get the hostname (domain)
-        const hostname = parsedUrl.hostname;
-        
-        // Check if domain is in whitelist
-        const isAllowed = allowedDomains.some(domain => 
-            hostname === domain || hostname.endsWith('.' + domain)
-        );
-        
-        if (!isAllowed) {
-            return res.status(400).json({ 
-                error: 'Redirect to this domain is not allowed',
-                allowedDomains: allowedDomains
-            });
-        }
-        
-        // Only allow HTTP and HTTPS protocols
-        if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
-            return res.status(400).json({ 
-                error: 'Only HTTP and HTTPS protocols are allowed' 
-            });
-        }
-        
-        console.log('Safe redirect to:', url);
-        res.redirect(url);
-        
-    } catch (error) {
-        // If URL parsing fails, it's an invalid URL
-        return res.status(400).json({ 
-            error: 'Invalid URL format',
-            details: 'Please provide a valid URL including protocol (http:// or https://)'
-        });
+    // Create a mapping of allowed redirects (completely safe)
+    const allowedRedirects = {
+        'budweiser': 'https://www.budweiser.com',
+        'heineken': 'https://www.heineken.com',
+        'guinness': 'https://www.guinness.com'
+    };
+    
+    // Check if the requested URL is in our allowed list
+    if (allowedRedirects[url]) {
+        console.log('Safe redirect to:', allowedRedirects[url]);
+        return res.redirect(allowedRedirects[url]);
     }
+    
+    // If not in the mapping, return error
+    return res.status(400).json({ 
+        error: 'Redirect not allowed',
+        allowedRedirects: Object.keys(allowedRedirects)
     });
+});
 
     //initialize list of beers
     /**
@@ -208,23 +199,48 @@ module.exports = (app, db) => {
      * @tags system
      * @param {string} url.query.required - the beer brand you want to redirect to
      */
-    app.get('/v1/test/', (req, res) => {
-        var requests = require('axios');
-        var url = req.query.url;
-        console.log(url);
-        if (url) {
-            requests.get(url)
-                .then(Ares => {
-                    //console.log(Ares);
-                    res.json({ response: Ares.status });
-                    console.log(`statusCode: ${Ares.status}`);
-                })
-                .catch(error => {
-                    console.error(error);
-                    res.json({ response: error });
-                });
-        } else {
-            res.json({ error: "No url provided" });
+app.get('/v1/test/', (req, res) => {
+    const axios = require('axios');
+    const urlKey = req.query.url;
+    
+    if (!urlKey) {
+        return res.status(400).json({ error: "No url parameter provided" });
+    }
+    
+    // Create a whitelist of allowed internal endpoints for testing
+    const allowedTestUrls = {
+        'status-api': 'http://localhost:5000/v1/status/budweiser',
+        'order-api': 'http://localhost:5000/v1/order',
+        'health-check': 'http://localhost:5000/health'
+    };
+    
+    // Check if the requested URL is in our whitelist
+    if (!allowedTestUrls[urlKey]) {
+        return res.status(400).json({ 
+            error: "URL not allowed for testing",
+            allowedUrls: Object.keys(allowedTestUrls)
+        });
+    }
+    
+    // Use the predefined URL from our whitelist
+    axios.get(allowedTestUrls[urlKey], {
+        timeout: 3000, // Short timeout for internal calls
+        headers: {
+            'User-Agent': 'Internal-Test/1.0'
         }
+    })
+    .then(response => {
+        res.json({ 
+            response: response.status,
+            data: response.data 
+        });
+    })
+    .catch(error => {
+        console.error('Test request error:', error.message);
+        res.status(500).json({ 
+            error: 'Test request failed',
+            message: error.message 
+        });
     });
+});
 };

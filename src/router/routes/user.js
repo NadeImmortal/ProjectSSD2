@@ -1,4 +1,9 @@
 'use strict';
+const csrf = require('csurf');
+const csrfProtection = csrf({ cookie: true });
+
+
+
 require('dotenv').config();
 const config = require('./../../config')
 var jwt = require("jsonwebtoken");
@@ -14,6 +19,29 @@ console.log('JWT_SECRET loaded:', JWT_SECRET ? 'Yes' : 'No');
 
 module.exports = (app,db) => {
 
+    const authenticateAndAuthorize = (req, res, next) => {
+    // Check for authorization header
+    if (!req.headers.authorization) {
+        return res.status(401).json({ error: "Missing authorization header" });
+    }
+
+    const token = req.headers.authorization.split(' ')[1];
+    if (!token) {
+        return res.status(401).json({ error: "Missing token" });
+    }
+
+    try {
+        const decoded = jwt.verify(token, JWT_SECRET, { algorithms: ['HS256'] });
+        req.user = decoded; // Attach user info to request
+        next();
+    } catch (error) {
+        return res.status(401).json({ error: "Invalid token" });
+    }
+};
+
+
+
+
     //Get all users
     /**
      * GET /v1/admin/users/ 
@@ -26,8 +54,8 @@ module.exports = (app,db) => {
         //console.log("auth",req.headers.authorization)
         if (req.headers.authorization){ 
         const user_object = jwt.verify(req.headers.authorization.split(' ')[1], JWT_SECRET, { 
-                        algorithms: ['HS256'] 
-        }); 
+            algorithms: ['HS256'] 
+        });
         db.user.findAll({include: "beers"})
             .then((users) => {
                 if (user_object.role =='admin'){
@@ -60,11 +88,26 @@ module.exports = (app,db) => {
      * @param {integer} user_id.path.required - user id to get information
      * @return {array<User>} 200 - success response - application/json
      */
-     app.get('/v1/user/:id', (req,res) =>{
-        db.user.findOne({include: 'beers',where: { id : req.params.id}})
-            .then(user => {
-                res.json(user);
-            });
+     // Get information about other users
+    app.get('/v1/user/:id', authenticateAndAuthorize, (req,res) =>{
+    const requestedId = req.params.id;
+    const currentUser = req.user;
+
+    // Check if current user is accessing own data or is admin
+    if (currentUser.id != requestedId && currentUser.role !== 'admin') {
+        return res.status(403).json({ error: "Forbidden: You can only access your own data" });
+    }
+
+    db.user.findOne({include: 'beers', where: { id: requestedId }})
+        .then(user => {
+            if (!user) {
+                return res.status(404).json({ error: "User not found" });
+            }
+            res.json(user);
+        })
+        .catch(error => {
+            res.status(500).json({ error: "Internal server error" });
+        });
     });
     /**
      * DELETE /v1/user/{user_id} 
@@ -73,51 +116,79 @@ module.exports = (app,db) => {
      * @param {integer} user_id.path.required - user id to delete (Broken Function Level)
      * @return {array<User>} 200 - success response - application/json
      */
-         app.delete('/v1/user/:id', (req,res) =>{
-            db.user.destroy({where: { id : req.params.id}})
-                .then(user => {
-                    res.json({result: "deleted"});
-                })
-                .catch(e =>{
-                    res.json({error:e})
-                });
+         app.delete('/v1/user/:id', authenticateAndAuthorize, (req,res) =>{
+        const requestedId = req.params.id;
+        const currentUser = req.user;
+
+        // Check authorization
+        if (currentUser.id != requestedId && currentUser.role !== 'admin') {
+        return res.status(403).json({ error: "Forbidden: You can only delete your own account" });
+        }
+
+        db.user.destroy({where: { id: requestedId }})
+        .then(() => {
+            res.json({result: "deleted"});
+        })
+        .catch(e =>{
+            res.status(500).json({error: e.message});
+        });
         });
     /**
      * POST /v1/user/
      * @summary create a new user (Weak Password)(ReDos - Regular Expression Denial of Service)
-     * @description   "email": "aaaaaaaaa@aaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa{",
+     * @description   
      * @tags user
      * @param {User} request.body.required - User
      * @return {object} 200 - user response
      */
-    app.post('/v1/user/', (req,res) =>{
 
+        
+
+
+    app.post('/v1/user/', async (req,res) =>{
+    try {
         const userEmail = req.body.email;
         const userName = req.body.name;
-        const userRole = req.body.role
         const userPassword = req.body.password;
-        const userAddress = req.body.address
-        //validate email using regular expression
-        var emailExpression = /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/;
-        var regex = new RegExp(emailExpression)
-            console.log(emailExpression.test(userEmail))
-            if (!emailExpression.test(userEmail)){
-                res.json({error:"regular expression of email couldn't be validated"})
-                return
-            }
-        const new_user = db.user.create(
-            {
-                name:userName,
-                email:userEmail,
-                role:userRole,
-                address:userAddress,
-                password:userPassword
-            }).then(new_user => {
-                res.json(new_user);
-            })
-                
+        const userAddress = req.body.address;
 
-    });
+        // V6: Fixed email regex (no ReDoS)
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(userEmail)){
+            return res.status(400).json({error:"Invalid email format"});
+        }
+
+        // V5: Strong password validation
+        const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+        if (!passwordRegex.test(userPassword)) {
+            return res.status(400).json({
+                error: "Password must be at least 8 characters long and contain: uppercase letter, lowercase letter, number, and special character"
+            });
+        }
+
+        // Hash the password (not storing plaintext)
+        const bcrypt = require('bcrypt');
+        const saltRounds = 10;
+        const hashedPassword = await bcrypt.hash(userPassword, saltRounds);
+
+        // V4: Force role to 'user' - ignore any role from request
+        const new_user = await db.user.create({
+            name: userName,
+            email: userEmail,
+            role: 'user', // Always 'user' for new registrations
+            address: userAddress,
+            password: hashedPassword  // Store hashed password
+        });
+
+        // Don't return password in response
+        const { password, ...userWithoutPassword } = new_user.toJSON();
+        res.status(201).json(userWithoutPassword);
+        
+    } catch (error) {
+        console.error('User creation error:', error);
+        res.status(500).json({error: "Internal server error during user creation"});
+    }
+});
          /**
      * GET /v1/love/{beer_id}
      * @summary make a user love a beer(CSRF - Client Side Request Forgery GET)
@@ -128,6 +199,7 @@ module.exports = (app,db) => {
      * @return {object} 200 - user response
      */
           app.get('/v1/love/:beer_id', (req,res) =>{
+            
             var current_user_id = req.query.id;
             var front = true;
             if (req.query.front){
@@ -137,8 +209,6 @@ module.exports = (app,db) => {
                 res.redirect("/?message=No Id")
                 return
             }
-            
-            
             const beer_id = req.params.beer_id;
 
             db.beer.findOne({
@@ -178,54 +248,75 @@ module.exports = (app,db) => {
      * @param {boolean} front.query - is it a frontend redirect ?
      * @return {object} 200 - user response
      */
-         app.post('/v1/love/:beer_id', (req,res) =>{
-            var current_user_id = 1;
-            var front = false;
-            if (req.query.front){
-                front = req.query.front
-            }
-            if(!req.query.id){ // if not provided take from session
-                //if using jwt take from header:
-                if(!req.session.user.id){
-                    //if not jwt found
-                    if(!req.headers.authorization){
-                        res.json({error:"Couldn't find user token"})
-                    }
-                    current_user_id = jwt.decode(req.headers.authorization.split(' ')[1]).id
-                }
-                current_user_id = req.session.user.id
-            }
-            current_user_id = req.query.id
-            
-            const beer_id = req.params.beer_id;
+         app.post('/v1/love/:beer_id', csrfProtection, (req,res) =>{
+    // Get user from authenticated session or JWT
+    let current_user_id;
+    
+    // Check for JWT first
+    if(req.headers.authorization){
+        try {
+            const token = req.headers.authorization.split(' ')[1];
+            const decoded = jwt.verify(token, JWT_SECRET, { algorithms: ['HS256'] });
+            current_user_id = decoded.id;
+        } catch (error) {
+            return res.status(401).json({error: "Invalid or expired token"});
+        }
+    } 
+    // Check for session
+    else if(req.session && req.session.userId){
+        current_user_id = req.session.userId;
+    }
+    // No authentication found
+    else {
+        return res.status(401).json({error: "Authentication required"});
+    }
 
-            db.beer.findOne({
-                where:{id:beer_id}
-            }).then((beer) => {
-                const user = db.user.findOne(
-                    {where: {id : current_user_id}},
-                    {include: 'beers'}).then(current_user => {
-                        if(current_user){
-                        current_user.hasBeer(beer).then(result => {
-                            if(!result){
-                                current_user.addBeer(beer, { through: 'user_beers' })
-                            }
-                            if(front){
-                                let love_beer_message = "You Loved this beer!!"
-                                res.redirect("/beer?user="+ current_user_id+"&id="+beer_id+"&message="+love_beer_message)
-                            }
-                            res.json(current_user);
-                        })
-                    }
-                    else{
-                        res.json({error:'user Id was not found'});
-                    }
-                })
-            })
-            .catch((e)=>{
-                res.json(e)
-            })
+    const front = req.query.front || false;
+    const beer_id = req.params.beer_id;
+
+    // Validate beer_id is a number
+    if(isNaN(beer_id)) {
+        return res.status(400).json({error: "Invalid beer ID"});
+    }
+
+    db.beer.findOne({
+        where:{id:beer_id}
+    }).then((beer) => {
+        if(!beer){
+            return res.status(404).json({error: 'Beer not found'});
+        }
+        
+        return db.user.findOne({
+            where: {id: current_user_id},
+            include: 'beers'
+        }).then(current_user => {
+            if(!current_user){
+                return res.status(404).json({error:'User not found'});
+            }
+            
+            return current_user.hasBeer(beer).then(result => {
+                if(!result){
+                    return current_user.addBeer(beer, { through: 'user_beers' });
+                }
+                return Promise.resolve();
+            }).then(() => {
+                if(front){
+                    const love_beer_message = "You Loved this beer!!";
+                    return res.redirect("/beer?user="+ current_user_id + "&id=" + beer_id + "&message=" + encodeURIComponent(love_beer_message));
+                }
+                return res.json({ 
+                    success: true, 
+                    message: "Beer added to favorites",
+                    user: { id: current_user.id, name: current_user.name }
+                });
+            });
         });
+    })
+    .catch((e) => {
+        console.error('Error in love endpoint:', e);
+        res.status(500).json({error: 'Internal server error'});
+    });
+});
 
    /**
      * LoginUserDTO for login
@@ -293,33 +384,92 @@ module.exports = (app,db) => {
      * @return {string} 404 - user not found
      * @return {string} 401 - wrong password
     */
-     app.post('/v1/user/login', (req,res) =>{
-
-       
+     app.post('/v1/user/login', async (req,res) =>{
+    try {
         const userEmail = req.body.email;
         const userPassword = req.body.password;
-        const user = db.user.findAll({
-            where: {
-              email: userEmail
-            }}).then(user => {
-                if(user.length == 0){
-                    res.status(404).send({error:'User was not found'})
-                return;
-                }
 
-                const md5 = require('md5')
-                //compare password with and without hash
-                if((user[0].password == userPassword) || (md5(user[0].password) == userPassword)){
-                    //Add jwt token
-                    //logge in logichere
-                    res.status(200).json(user);
-                    return;
-                }
-                res.status(401).json({error:'Password was not correct'})
-            })
-                
+        if(!userEmail || !userPassword) {
+            return res.status(400).json({error: 'Email and password are required'});
+        }
 
-    });
+        // Use findOne instead of findAll to prevent timing attacks
+        const user = await db.user.findOne({
+            where: { email: userEmail }
+        });
+
+        // Always return the same generic error message
+        const genericError = 'Invalid credentials';
+        
+        if(!user) {
+            // Use setTimeout to prevent timing attacks that reveal user existence
+            await new Promise(resolve => setTimeout(resolve, Math.random() * 100 + 100));
+            return res.status(401).json({error: genericError});
+        }
+
+        const md5 = require('md5');
+        let isValid = false;
+        
+        // Check password (handle both plaintext and md5 hashed)
+        if(user.password === userPassword) {
+            isValid = true;
+        } else if(md5(user.password) === userPassword) {
+            isValid = true;
+        } else {
+            // Check if it's already bcrypt hashed
+            const bcrypt = require('bcrypt');
+            try {
+                isValid = await bcrypt.compare(userPassword, user.password);
+            } catch (e) {
+                // If bcrypt.compare fails, password is invalid
+                isValid = false;
+            }
+        }
+
+        if(!isValid) {
+            await new Promise(resolve => setTimeout(resolve, Math.random() * 100 + 100));
+            return res.status(401).json({error: genericError});
+        }
+
+        // Update to bcrypt if still using old hashing
+        if(user.password === userPassword || md5(user.password) === userPassword) {
+            const bcrypt = require('bcrypt');
+            const saltRounds = 10;
+            const hashedPassword = await bcrypt.hash(userPassword, saltRounds);
+            await db.user.update(
+                { password: hashedPassword },
+                { where: { id: user.id } }
+            );
+        }
+
+        // Generate JWT token
+        const payload = { 
+            id: user.id,
+            role: user.role,
+            email: user.email 
+        };
+        
+        const token = jwt.sign(payload, JWT_SECRET, {
+            expiresIn: '24h',
+            algorithm: 'HS256'
+        });
+
+        res.status(200).json({
+            token: token,
+            user: {
+                id: user.id,
+                name: user.name,
+                email: user.email,
+                role: user.role
+            }
+        });
+        
+    } catch (error) {
+        console.error('Login error:', error);
+        // Generic error to prevent information leakage
+        res.status(500).json({error: 'Authentication failed'});
+    }
+});
 
     /**
      * PUT /v1/user/{user_id}
@@ -331,26 +481,47 @@ module.exports = (app,db) => {
      * @return {string} 404 - user not found
      * @return {string} 401 - wrong password
     */
-     app.put('/v1/user/:id', (req,res) =>{
+     app.put('/v1/user/:id', authenticateAndAuthorize, (req,res) =>{
+    const requestedId = req.params.id;
+    const currentUser = req.user;
 
-        const userId = req.params.id;
-        const userPassword = req.password;
-        const userEmail = req.body.email
-        const userProfilePic = req.body.profile_pic
-        const userAddress = req.body.address
-        const user = db.user.update(req.body, {
-            where: {
-                id : userId
-            }},
-            )
-        .then((user)=>{
-            res.send(user)
-        })
+    // Authorization check
+    if (currentUser.id != requestedId && currentUser.role !== 'admin') {
+        return res.status(403).json({ error: "Forbidden: You can only update your own account" });
+    }
 
-                
-            
-                
+    // Define allowed fields based on user role
+    let allowedFields = ['name', 'email', 'address', 'profile_pic'];
+    if (currentUser.role === 'admin') {
+        // Only admin can update role
+        allowedFields.push('role');
+    }
 
+    // Filter request body to only allowed fields
+    const updateData = {};
+    allowedFields.forEach(field => {
+        if (req.body[field] !== undefined) {
+            updateData[field] = req.body[field];
+        }
+    });
+
+    // Check if there are fields to update
+    if (Object.keys(updateData).length === 0) {
+        return res.status(400).json({ error: "No valid fields to update" });
+    }
+
+    db.user.update(updateData, {
+        where: { id: requestedId }
+    })
+    .then(result => {
+        if (result[0] === 0) {
+            return res.status(404).json({ error: "User not found" });
+        }
+        res.json({ message: "User updated successfully" });
+    })
+    .catch(error => {
+        res.status(500).json({ error: "Internal server error" });
+    });
     });
 
 

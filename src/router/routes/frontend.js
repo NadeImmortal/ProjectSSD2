@@ -52,7 +52,7 @@ module.exports = (app,db) => {
         const userPassword = req.query.password;
         const userAddress = req.query.address
         //validate email using regular expression
-        var emailExpression = /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/;
+        var emailExpression = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         var regex = new RegExp(emailExpression)
         console.log(userEmail)
             console.log(emailExpression.test(userEmail))
@@ -91,30 +91,104 @@ module.exports = (app,db) => {
      * @param {string} email.query.required - email body parameter
      * @param {string} password.query.required - password body parameter
      */
-     app.get('/login', (req,res) =>{
+    //Front End route to log in
+/**
+ * GET /login
+ * @summary 
+ * @description 
+ * @tags frontend
+ * @param {string} message.query - a message to present to the user
+ * @param {string} email.query.required - email body parameter
+ * @param {string} password.query.required - password body parameter
+ */
+app.get('/login', async (req,res) =>{
+    try {
         var userEmail = req.query.email;
         var userPassword = req.query.password;
-        console.log(req.query.message)
-        const user = db.user.findAll({
-        where: {
-            email: userEmail
-        }}).then(user => {
-            if(user.length == 0){
-                res.redirect('/?message=Password was not found! Please Try again')
-                return;
+        
+        // Validate input
+        if (!userEmail || !userPassword) {
+            return res.redirect('/?message=Email and password are required');
+        }
+
+        const user = await db.user.findAll({
+            where: { email: userEmail }
+        });
+        
+        if(user.length == 0){
+            // Use generic message to prevent user enumeration
+            // Add a random delay to prevent timing attacks
+            await new Promise(resolve => setTimeout(resolve, 100 + Math.random() * 100));
+            return res.redirect('/?message=Invalid credentials, please try again');
+        }
+
+        let isPasswordValid = false;
+        let needsPasswordUpgrade = false;
+
+        // For existing users with plaintext passwords
+        if(user[0].password === userPassword) {
+            isPasswordValid = true;
+            needsPasswordUpgrade = true;
+        } else {
+            // For users with bcrypt hashed passwords
+            const bcrypt = require('bcrypt');
+            try {
+                isPasswordValid = await bcrypt.compare(userPassword, user[0].password);
+            } catch (error) {
+                // If bcrypt.compare fails (e.g., password is not a valid hash), password is invalid
+                isPasswordValid = false;
+            }
+        }
+        
+        if(!isPasswordValid){
+            // Add random delay to prevent timing attacks
+            await new Promise(resolve => setTimeout(resolve, 100 + Math.random() * 100));
+            return res.redirect('/?message=Invalid credentials, please try again');
+        }
+
+        // REGENERATE SESSION TO PREVENT SESSION FIXATION
+        // This destroys the old session and creates a new one
+        req.session.regenerate(async function(err) {
+            if(err) {
+                console.error('Session regeneration error:', err);
+                return res.redirect('/?message=An error occurred during login, please try again');
             }
 
-            const md5 = require('md5')
-            //compare password with and without hash
-            if((user[0].password == userPassword) || (md5(user[0].password) == userPassword)){
-                req.session.logged = true
-                res.redirect('/profile?id='+user[0].id);
-                return;
+            // Upgrade password to bcrypt if needed
+            if(needsPasswordUpgrade) {
+                const bcrypt = require('bcrypt');
+                const saltRounds = 10;
+                const hashedPassword = await bcrypt.hash(userPassword, saltRounds);
+                
+                await db.user.update(
+                    { password: hashedPassword },
+                    { where: { id: user[0].id } }
+                );
             }
-            res.redirect('/?message=Password was not correct, please try again')
-        })
+            
+            // Set new session data
+            req.session.logged = true;
+            req.session.userId = user[0].id;
+            req.session.userRole = user[0].role;
+            req.session.userEmail = user[0].email;
+            
+            // Save the new session
+            req.session.save(function(saveErr) {
+                if(saveErr) {
+                    console.error('Session save error:', saveErr);
+                    return res.redirect('/?message=An error occurred, please try again');
+                }
+                
+                // Redirect to profile after successful login and session creation
+                res.redirect('/profile?id=' + user[0].id);
+            });
+        });
         
-    });
+    } catch (error) {
+        console.error('Login error:', error);
+        res.redirect('/?message=An error occurred, please try again');
+    }
+});
     //Front End route to profile
     /**
      * GET /profile
@@ -127,10 +201,17 @@ module.exports = (app,db) => {
      */
      app.get('/profile', (req,res) =>{
 
+        if (!req.session.logged) {
+        return res.redirect("/?message=Please log in to access your profile");
+    }
+
         if(!req.query.id){
             res.redirect("/?message=Could not Access profile please log in or register")
             return;
         }
+        if (req.session.userId != req.query.id && req.session.userRole !== 'admin') {
+        return res.redirect("/?message=You are not authorized to view this profile");
+    }
         const user = db.user.findAll({include: // Notice `include` takes an ARRAY
             'beers',
             where: {

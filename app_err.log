@@ -1,0 +1,565 @@
+2025-12-19T19:27:03.041Z sequelize:pool pool created with max/min: 5/0, no replication
+Fri, 19 Dec 2025 19:27:03 GMT express:application set "x-powered-by" to true
+Fri, 19 Dec 2025 19:27:03 GMT express:application set "etag" to 'weak'
+Fri, 19 Dec 2025 19:27:03 GMT express:application set "etag fn" to [Function: generateETag]
+Fri, 19 Dec 2025 19:27:03 GMT express:application set "env" to 'development'
+Fri, 19 Dec 2025 19:27:03 GMT express:application set "query parser" to 'extended'
+Fri, 19 Dec 2025 19:27:03 GMT express:application set "query parser fn" to [Function: parseExtendedQueryString]
+Fri, 19 Dec 2025 19:27:03 GMT express:application set "subdomain offset" to 2
+Fri, 19 Dec 2025 19:27:03 GMT express:application set "trust proxy" to false
+Fri, 19 Dec 2025 19:27:03 GMT express:application set "trust proxy fn" to [Function: trustNone]
+Fri, 19 Dec 2025 19:27:03 GMT express:application booting in development mode
+Fri, 19 Dec 2025 19:27:03 GMT express:application set "view" to [Function: View]
+Fri, 19 Dec 2025 19:27:03 GMT express:application set "views" to 'D:\\projectssd\\vuln-node.js-express.js-app-SSD\\views'
+Fri, 19 Dec 2025 19:27:03 GMT express:application set "jsonp callback name" to 'callback'
+Fri, 19 Dec 2025 19:27:03 GMT express:router use '/' query
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router use '/' expressInit
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router use '/' jsonParser
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router use '/' session
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router use '/' cookieParser
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/order'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/order'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route get '/v1/order'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/beer-pic/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/beer-pic/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route get '/v1/beer-pic/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/search/:filter/:query'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/search/:filter/:query'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route get '/v1/search/:filter/:query'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/admin/users/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/admin/users/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route get '/v1/admin/users/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/user/:id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/user/:id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route get '/v1/user/:id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route get '/v1/user/:id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/user/:id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/user/:id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route delete '/v1/user/:id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route delete '/v1/user/:id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/user/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/user/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route post '/v1/user/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/love/:beer_id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/love/:beer_id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route get '/v1/love/:beer_id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/love/:beer_id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/love/:beer_id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route post '/v1/love/:beer_id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route post '/v1/love/:beer_id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/user/token'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/user/token'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route post '/v1/user/token'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/user/login'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/user/login'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route post '/v1/user/login'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/user/:id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/user/:id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route put '/v1/user/:id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route put '/v1/user/:id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/admin/promote/:id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/admin/promote/:id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route put '/v1/admin/promote/:id'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/user/:id/validate-otp'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/user/:id/validate-otp'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route post '/v1/user/:id/validate-otp'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/status/:brand'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/status/:brand'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route get '/v1/status/:brand'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/redirect/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/redirect/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route get '/v1/redirect/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/init'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/init'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route post '/v1/init'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/test/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/test/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route get '/v1/test/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/admin/new-beer/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/admin/new-beer/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route post '/v1/admin/new-beer/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/admin/upload-pic/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/admin/upload-pic/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route post '/v1/admin/upload-pic/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route post '/v1/admin/upload-pic/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/admin/new-beer-xml/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/admin/new-beer-xml/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route post '/v1/admin/new-beer-xml/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route post '/v1/admin/new-beer-xml/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route get '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/register'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/register'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route get '/register'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/registerform'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/registerform'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route get '/registerform'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/login'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/login'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route get '/login'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/profile'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/profile'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route get '/profile'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/beer'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/beer'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route get '/beer'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router use '/api-docs' <anonymous>
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/api-docs'
+Fri, 19 Dec 2025 19:27:03 GMT express:router use '/api-docs' swaggerInitFn
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/api-docs'
+Fri, 19 Dec 2025 19:27:03 GMT express:router use '/api-docs' serveStatic
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/api-docs'
+Fri, 19 Dec 2025 19:27:03 GMT express:router use '/api-docs' <anonymous>
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/api-docs'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route new '/v1/api-docs'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/v1/api-docs'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:route get '/v1/api-docs'
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:application set "views" to 'D:\\projectssd\\vuln-node.js-express.js-app-SSD\\src/templates'
+Fri, 19 Dec 2025 19:27:03 GMT express:application set "view engine" to 'html'
+Fri, 19 Dec 2025 19:27:03 GMT express:router use '/' serveStatic
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+Fri, 19 Dec 2025 19:27:03 GMT express:router use '/' <anonymous>
+Fri, 19 Dec 2025 19:27:03 GMT express:router:layer new '/'
+2025-12-19T19:27:03.444Z sequelize:connection:sqlite connection acquired default
+2025-12-19T19:27:03.445Z sequelize:sql:sqlite Executing (default): SELECT name FROM sqlite_master WHERE type='table' AND name='beers';
+2025-12-19T19:27:03.452Z sequelize:sql:sqlite Executed (default): SELECT name FROM sqlite_master WHERE type='table' AND name='beers';
+2025-12-19T19:27:03.453Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:03.454Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:03.457Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:03.457Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:03.461Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:03.465Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:03.465Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:03.466Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:03.467Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:03.467Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:03.468Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:03.468Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:03.469Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:03.469Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:03.470Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beers_backup` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:03.576Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beers_backup` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:03.577Z sequelize:sql:sqlite Executing (default): INSERT INTO `beers_backup` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers`;
+2025-12-19T19:27:03.577Z sequelize:sql:sqlite Executed (default): INSERT INTO `beers_backup` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers`;
+2025-12-19T19:27:03.577Z sequelize:sql:sqlite Executing (default): DROP TABLE `beers`;
+2025-12-19T19:27:03.609Z sequelize:sql:sqlite Executed (default): DROP TABLE `beers`;
+2025-12-19T19:27:03.610Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beers` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:03.668Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beers` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:03.668Z sequelize:sql:sqlite Executing (default): INSERT INTO `beers` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers_backup`;
+2025-12-19T19:27:03.669Z sequelize:sql:sqlite Executed (default): INSERT INTO `beers` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers_backup`;
+2025-12-19T19:27:03.669Z sequelize:sql:sqlite Executing (default): DROP TABLE `beers_backup`;
+2025-12-19T19:27:03.734Z sequelize:sql:sqlite Executed (default): DROP TABLE `beers_backup`;
+2025-12-19T19:27:03.735Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:03.735Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:03.735Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:03.736Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:03.736Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:03.736Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:03.737Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beers_backup` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:03.793Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beers_backup` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:03.793Z sequelize:sql:sqlite Executing (default): INSERT INTO `beers_backup` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers`;
+2025-12-19T19:27:03.794Z sequelize:sql:sqlite Executed (default): INSERT INTO `beers_backup` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers`;
+2025-12-19T19:27:03.794Z sequelize:sql:sqlite Executing (default): DROP TABLE `beers`;
+2025-12-19T19:27:03.843Z sequelize:sql:sqlite Executed (default): DROP TABLE `beers`;
+2025-12-19T19:27:03.843Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beers` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:03.892Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beers` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:03.893Z sequelize:sql:sqlite Executing (default): INSERT INTO `beers` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers_backup`;
+2025-12-19T19:27:03.893Z sequelize:sql:sqlite Executed (default): INSERT INTO `beers` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers_backup`;
+2025-12-19T19:27:03.893Z sequelize:sql:sqlite Executing (default): DROP TABLE `beers_backup`;
+2025-12-19T19:27:03.943Z sequelize:sql:sqlite Executed (default): DROP TABLE `beers_backup`;
+2025-12-19T19:27:03.943Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:03.944Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:03.944Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:03.944Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:03.944Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:03.944Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:03.945Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beers_backup` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:03.993Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beers_backup` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:03.993Z sequelize:sql:sqlite Executing (default): INSERT INTO `beers_backup` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers`;
+2025-12-19T19:27:03.993Z sequelize:sql:sqlite Executed (default): INSERT INTO `beers_backup` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers`;
+2025-12-19T19:27:03.994Z sequelize:sql:sqlite Executing (default): DROP TABLE `beers`;
+2025-12-19T19:27:04.043Z sequelize:sql:sqlite Executed (default): DROP TABLE `beers`;
+2025-12-19T19:27:04.043Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beers` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:04.093Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beers` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:04.093Z sequelize:sql:sqlite Executing (default): INSERT INTO `beers` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers_backup`;
+2025-12-19T19:27:04.093Z sequelize:sql:sqlite Executed (default): INSERT INTO `beers` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers_backup`;
+2025-12-19T19:27:04.093Z sequelize:sql:sqlite Executing (default): DROP TABLE `beers_backup`;
+2025-12-19T19:27:04.184Z sequelize:sql:sqlite Executed (default): DROP TABLE `beers_backup`;
+2025-12-19T19:27:04.185Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:04.185Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:04.185Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:04.185Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:04.186Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:04.186Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:04.186Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beers_backup` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:04.234Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beers_backup` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:04.235Z sequelize:sql:sqlite Executing (default): INSERT INTO `beers_backup` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers`;
+2025-12-19T19:27:04.235Z sequelize:sql:sqlite Executed (default): INSERT INTO `beers_backup` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers`;
+2025-12-19T19:27:04.235Z sequelize:sql:sqlite Executing (default): DROP TABLE `beers`;
+2025-12-19T19:27:04.284Z sequelize:sql:sqlite Executed (default): DROP TABLE `beers`;
+2025-12-19T19:27:04.285Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beers` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:04.334Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beers` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:04.335Z sequelize:sql:sqlite Executing (default): INSERT INTO `beers` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers_backup`;
+2025-12-19T19:27:04.335Z sequelize:sql:sqlite Executed (default): INSERT INTO `beers` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers_backup`;
+2025-12-19T19:27:04.335Z sequelize:sql:sqlite Executing (default): DROP TABLE `beers_backup`;
+2025-12-19T19:27:04.384Z sequelize:sql:sqlite Executed (default): DROP TABLE `beers_backup`;
+2025-12-19T19:27:04.385Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:04.385Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:04.385Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:04.386Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:04.386Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:04.386Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:04.386Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beers_backup` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:04.434Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beers_backup` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:04.435Z sequelize:sql:sqlite Executing (default): INSERT INTO `beers_backup` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers`;
+2025-12-19T19:27:04.435Z sequelize:sql:sqlite Executed (default): INSERT INTO `beers_backup` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers`;
+2025-12-19T19:27:04.435Z sequelize:sql:sqlite Executing (default): DROP TABLE `beers`;
+2025-12-19T19:27:04.484Z sequelize:sql:sqlite Executed (default): DROP TABLE `beers`;
+2025-12-19T19:27:04.485Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beers` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:04.535Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beers` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:04.535Z sequelize:sql:sqlite Executing (default): INSERT INTO `beers` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers_backup`;
+2025-12-19T19:27:04.535Z sequelize:sql:sqlite Executed (default): INSERT INTO `beers` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers_backup`;
+2025-12-19T19:27:04.536Z sequelize:sql:sqlite Executing (default): DROP TABLE `beers_backup`;
+2025-12-19T19:27:04.593Z sequelize:sql:sqlite Executed (default): DROP TABLE `beers_backup`;
+2025-12-19T19:27:04.593Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:04.593Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:04.594Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:04.594Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:04.594Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:04.594Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:04.594Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beers_backup` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:04.659Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beers_backup` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:04.660Z sequelize:sql:sqlite Executing (default): INSERT INTO `beers_backup` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers`;
+2025-12-19T19:27:04.660Z sequelize:sql:sqlite Executed (default): INSERT INTO `beers_backup` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers`;
+2025-12-19T19:27:04.661Z sequelize:sql:sqlite Executing (default): DROP TABLE `beers`;
+2025-12-19T19:27:04.718Z sequelize:sql:sqlite Executed (default): DROP TABLE `beers`;
+2025-12-19T19:27:04.718Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beers` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:04.776Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beers` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:04.776Z sequelize:sql:sqlite Executing (default): INSERT INTO `beers` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers_backup`;
+2025-12-19T19:27:04.777Z sequelize:sql:sqlite Executed (default): INSERT INTO `beers` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers_backup`;
+2025-12-19T19:27:04.777Z sequelize:sql:sqlite Executing (default): DROP TABLE `beers_backup`;
+2025-12-19T19:27:04.826Z sequelize:sql:sqlite Executed (default): DROP TABLE `beers_backup`;
+2025-12-19T19:27:04.826Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:04.827Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:04.827Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:04.827Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:04.827Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:04.827Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:04.828Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beers_backup` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:04.884Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beers_backup` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:04.885Z sequelize:sql:sqlite Executing (default): INSERT INTO `beers_backup` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers`;
+2025-12-19T19:27:04.885Z sequelize:sql:sqlite Executed (default): INSERT INTO `beers_backup` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers`;
+2025-12-19T19:27:04.885Z sequelize:sql:sqlite Executing (default): DROP TABLE `beers`;
+2025-12-19T19:27:04.934Z sequelize:sql:sqlite Executed (default): DROP TABLE `beers`;
+2025-12-19T19:27:04.935Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beers` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:05.009Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beers` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:05.010Z sequelize:sql:sqlite Executing (default): INSERT INTO `beers` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers_backup`;
+2025-12-19T19:27:05.010Z sequelize:sql:sqlite Executed (default): INSERT INTO `beers` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers_backup`;
+2025-12-19T19:27:05.010Z sequelize:sql:sqlite Executing (default): DROP TABLE `beers_backup`;
+2025-12-19T19:27:05.068Z sequelize:sql:sqlite Executed (default): DROP TABLE `beers_backup`;
+2025-12-19T19:27:05.068Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:05.068Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`beers`);
+2025-12-19T19:27:05.069Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:05.069Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:05.069Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:05.069Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`beers`)
+2025-12-19T19:27:05.069Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beers_backup` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:05.126Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beers_backup` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:05.126Z sequelize:sql:sqlite Executing (default): INSERT INTO `beers_backup` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers`;
+2025-12-19T19:27:05.127Z sequelize:sql:sqlite Executed (default): INSERT INTO `beers_backup` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers`;
+2025-12-19T19:27:05.127Z sequelize:sql:sqlite Executing (default): DROP TABLE `beers`;
+2025-12-19T19:27:05.184Z sequelize:sql:sqlite Executed (default): DROP TABLE `beers`;
+2025-12-19T19:27:05.185Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beers` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:05.243Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beers` (`id` INTEGER PRIMARY KEY, `name` VARCHAR(255) NOT NULL, `picture` VARCHAR(255), `price` FLOAT NOT NULL, `currency` TEXT, `stock` TEXT, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:05.243Z sequelize:sql:sqlite Executing (default): INSERT INTO `beers` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers_backup`;
+2025-12-19T19:27:05.243Z sequelize:sql:sqlite Executed (default): INSERT INTO `beers` SELECT `id`, `name`, `picture`, `price`, `currency`, `stock`, `created_at`, `updated_at`, `deleted_at` FROM `beers_backup`;
+2025-12-19T19:27:05.244Z sequelize:sql:sqlite Executing (default): DROP TABLE `beers_backup`;
+2025-12-19T19:27:05.301Z sequelize:sql:sqlite Executed (default): DROP TABLE `beers_backup`;
+2025-12-19T19:27:05.301Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:05.302Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`beers`)
+2025-12-19T19:27:05.302Z sequelize:sql:sqlite Executing (default): SELECT name FROM sqlite_master WHERE type='table' AND name='users';
+2025-12-19T19:27:05.302Z sequelize:sql:sqlite Executed (default): SELECT name FROM sqlite_master WHERE type='table' AND name='users';
+2025-12-19T19:27:05.302Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:05.303Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:05.303Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:05.303Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:05.303Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:05.303Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:05.303Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:05.304Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:05.304Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:05.304Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:05.304Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:05.305Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:05.305Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:05.305Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:05.305Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:05.368Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:05.368Z sequelize:sql:sqlite Executing (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:05.426Z sequelize:sql:sqlite Executed (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:05.426Z sequelize:sql:sqlite Executing (default): DROP TABLE `users`;
+2025-12-19T19:27:05.476Z sequelize:sql:sqlite Executed (default): DROP TABLE `users`;
+2025-12-19T19:27:05.476Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:05.526Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:05.526Z sequelize:sql:sqlite Executing (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:05.576Z sequelize:sql:sqlite Executed (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:05.576Z sequelize:sql:sqlite Executing (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:05.626Z sequelize:sql:sqlite Executed (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:05.626Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:05.627Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:05.627Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:05.627Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:05.628Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:05.628Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:05.628Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:05.684Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:05.685Z sequelize:sql:sqlite Executing (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:05.742Z sequelize:sql:sqlite Executed (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:05.743Z sequelize:sql:sqlite Executing (default): DROP TABLE `users`;
+2025-12-19T19:27:05.793Z sequelize:sql:sqlite Executed (default): DROP TABLE `users`;
+2025-12-19T19:27:05.793Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:05.843Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:05.843Z sequelize:sql:sqlite Executing (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:05.893Z sequelize:sql:sqlite Executed (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:05.893Z sequelize:sql:sqlite Executing (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:05.942Z sequelize:sql:sqlite Executed (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:05.943Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:05.943Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:05.943Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:05.944Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:05.944Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:05.944Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:05.944Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:06.001Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:06.001Z sequelize:sql:sqlite Executing (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:06.051Z sequelize:sql:sqlite Executed (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:06.051Z sequelize:sql:sqlite Executing (default): DROP TABLE `users`;
+2025-12-19T19:27:06.126Z sequelize:sql:sqlite Executed (default): DROP TABLE `users`;
+2025-12-19T19:27:06.126Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:06.184Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:06.185Z sequelize:sql:sqlite Executing (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:06.251Z sequelize:sql:sqlite Executed (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:06.251Z sequelize:sql:sqlite Executing (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:06.309Z sequelize:sql:sqlite Executed (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:06.310Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:06.310Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:06.310Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:06.310Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:06.311Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:06.311Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:06.311Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:06.384Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:06.385Z sequelize:sql:sqlite Executing (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:06.442Z sequelize:sql:sqlite Executed (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:06.443Z sequelize:sql:sqlite Executing (default): DROP TABLE `users`;
+2025-12-19T19:27:06.501Z sequelize:sql:sqlite Executed (default): DROP TABLE `users`;
+2025-12-19T19:27:06.501Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:06.559Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:06.560Z sequelize:sql:sqlite Executing (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:06.617Z sequelize:sql:sqlite Executed (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:06.618Z sequelize:sql:sqlite Executing (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:06.676Z sequelize:sql:sqlite Executed (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:06.676Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:06.677Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:06.677Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:06.677Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:06.677Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:06.677Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:06.678Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:06.734Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:06.735Z sequelize:sql:sqlite Executing (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:06.793Z sequelize:sql:sqlite Executed (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:06.793Z sequelize:sql:sqlite Executing (default): DROP TABLE `users`;
+2025-12-19T19:27:06.859Z sequelize:sql:sqlite Executed (default): DROP TABLE `users`;
+2025-12-19T19:27:06.860Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:07.009Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:07.010Z sequelize:sql:sqlite Executing (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:07.082Z sequelize:sql:sqlite Executed (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:07.082Z sequelize:sql:sqlite Executing (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:07.234Z sequelize:sql:sqlite Executed (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:07.235Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:07.250Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:07.251Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:07.251Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:07.251Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:07.251Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:07.252Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:07.359Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:07.360Z sequelize:sql:sqlite Executing (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:07.417Z sequelize:sql:sqlite Executed (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:07.418Z sequelize:sql:sqlite Executing (default): DROP TABLE `users`;
+2025-12-19T19:27:07.484Z sequelize:sql:sqlite Executed (default): DROP TABLE `users`;
+2025-12-19T19:27:07.485Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:07.543Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:07.543Z sequelize:sql:sqlite Executing (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:07.592Z sequelize:sql:sqlite Executed (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:07.593Z sequelize:sql:sqlite Executing (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:07.651Z sequelize:sql:sqlite Executed (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:07.652Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:07.652Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:07.652Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:07.653Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:07.653Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:07.653Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:07.653Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:07.718Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:07.718Z sequelize:sql:sqlite Executing (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:07.768Z sequelize:sql:sqlite Executed (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:07.768Z sequelize:sql:sqlite Executing (default): DROP TABLE `users`;
+2025-12-19T19:27:07.817Z sequelize:sql:sqlite Executed (default): DROP TABLE `users`;
+2025-12-19T19:27:07.818Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:07.868Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:07.868Z sequelize:sql:sqlite Executing (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:07.917Z sequelize:sql:sqlite Executed (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:07.918Z sequelize:sql:sqlite Executing (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:07.967Z sequelize:sql:sqlite Executed (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:07.968Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:07.968Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:07.968Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:07.969Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:07.969Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:07.969Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:07.969Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:08.017Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:08.018Z sequelize:sql:sqlite Executing (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:08.068Z sequelize:sql:sqlite Executed (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:08.068Z sequelize:sql:sqlite Executing (default): DROP TABLE `users`;
+2025-12-19T19:27:08.117Z sequelize:sql:sqlite Executed (default): DROP TABLE `users`;
+2025-12-19T19:27:08.118Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:08.176Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:08.176Z sequelize:sql:sqlite Executing (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:08.226Z sequelize:sql:sqlite Executed (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:08.226Z sequelize:sql:sqlite Executing (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:08.276Z sequelize:sql:sqlite Executed (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:08.276Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:08.277Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`users`);
+2025-12-19T19:27:08.277Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:08.277Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:08.278Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:08.278Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`users`)
+2025-12-19T19:27:08.278Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:08.334Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users_backup` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:08.335Z sequelize:sql:sqlite Executing (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:08.384Z sequelize:sql:sqlite Executed (default): INSERT INTO `users_backup` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users`;
+2025-12-19T19:27:08.384Z sequelize:sql:sqlite Executing (default): DROP TABLE `users`;
+2025-12-19T19:27:08.434Z sequelize:sql:sqlite Executed (default): DROP TABLE `users`;
+2025-12-19T19:27:08.434Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:08.484Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER PRIMARY KEY, `email` VARCHAR(255) NOT NULL, `profile_pic` VARCHAR(255), `password` VARCHAR(255) NOT NULL, `role` TEXT DEFAULT 'user', `address` VARCHAR(255), `name` VARCHAR(255), `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `deleted_at` DATETIME);
+2025-12-19T19:27:08.485Z sequelize:sql:sqlite Executing (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:08.534Z sequelize:sql:sqlite Executed (default): INSERT INTO `users` SELECT `id`, `email`, `profile_pic`, `password`, `role`, `address`, `name`, `created_at`, `updated_at`, `deleted_at` FROM `users_backup`;
+2025-12-19T19:27:08.535Z sequelize:sql:sqlite Executing (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:08.584Z sequelize:sql:sqlite Executed (default): DROP TABLE `users_backup`;
+2025-12-19T19:27:08.585Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:08.585Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`users`)
+2025-12-19T19:27:08.585Z sequelize:sql:sqlite Executing (default): SELECT name FROM sqlite_master WHERE type='table' AND name='beer_users';
+2025-12-19T19:27:08.586Z sequelize:sql:sqlite Executed (default): SELECT name FROM sqlite_master WHERE type='table' AND name='beer_users';
+2025-12-19T19:27:08.586Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`beer_users`);
+2025-12-19T19:27:08.586Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`beer_users`)
+2025-12-19T19:27:08.587Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`beer_users`);
+2025-12-19T19:27:08.587Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`beer_users`)
+2025-12-19T19:27:08.587Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`beer_users`)
+2025-12-19T19:27:08.588Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`beer_users`)
+2025-12-19T19:27:08.588Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_1`)
+2025-12-19T19:27:08.588Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_2`)
+2025-12-19T19:27:08.588Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_3`)
+2025-12-19T19:27:08.588Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_1`)
+2025-12-19T19:27:08.588Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_2`)
+2025-12-19T19:27:08.589Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_3`)
+2025-12-19T19:27:08.589Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`beer_users`)
+2025-12-19T19:27:08.589Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`beer_users`)
+2025-12-19T19:27:08.589Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`beer_users`);
+2025-12-19T19:27:08.590Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`beer_users`);
+2025-12-19T19:27:08.590Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`beer_users`)
+2025-12-19T19:27:08.590Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`beer_users`)
+2025-12-19T19:27:08.590Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_1`)
+2025-12-19T19:27:08.590Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_2`)
+2025-12-19T19:27:08.590Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_3`)
+2025-12-19T19:27:08.591Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_1`)
+2025-12-19T19:27:08.591Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_2`)
+2025-12-19T19:27:08.591Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_3`)
+2025-12-19T19:27:08.591Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`beer_users`)
+2025-12-19T19:27:08.591Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`beer_users`)
+2025-12-19T19:27:08.592Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beer_users_backup` (`created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `user_id` INTEGER NOT NULL UNIQUE REFERENCES `users` (`id`), `beer_id` INTEGER NOT NULL UNIQUE REFERENCES `beers` (`id`), PRIMARY KEY (`user_id`, `beer_id`));
+2025-12-19T19:27:08.659Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beer_users_backup` (`created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `user_id` INTEGER NOT NULL UNIQUE REFERENCES `users` (`id`), `beer_id` INTEGER NOT NULL UNIQUE REFERENCES `beers` (`id`), PRIMARY KEY (`user_id`, `beer_id`));
+2025-12-19T19:27:08.660Z sequelize:sql:sqlite Executing (default): INSERT INTO `beer_users_backup` SELECT `created_at`, `updated_at`, `user_id`, `beer_id` FROM `beer_users`;
+2025-12-19T19:27:08.660Z sequelize:sql:sqlite Executed (default): INSERT INTO `beer_users_backup` SELECT `created_at`, `updated_at`, `user_id`, `beer_id` FROM `beer_users`;
+2025-12-19T19:27:08.661Z sequelize:sql:sqlite Executing (default): DROP TABLE `beer_users`;
+2025-12-19T19:27:08.718Z sequelize:sql:sqlite Executed (default): DROP TABLE `beer_users`;
+2025-12-19T19:27:08.718Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beer_users` (`created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `user_id` INTEGER NOT NULL UNIQUE REFERENCES `users` (`id`), `beer_id` INTEGER NOT NULL UNIQUE REFERENCES `beers` (`id`), PRIMARY KEY (`user_id`, `beer_id`));
+2025-12-19T19:27:08.768Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beer_users` (`created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `user_id` INTEGER NOT NULL UNIQUE REFERENCES `users` (`id`), `beer_id` INTEGER NOT NULL UNIQUE REFERENCES `beers` (`id`), PRIMARY KEY (`user_id`, `beer_id`));
+2025-12-19T19:27:08.768Z sequelize:sql:sqlite Executing (default): INSERT INTO `beer_users` SELECT `created_at`, `updated_at`, `user_id`, `beer_id` FROM `beer_users_backup`;
+2025-12-19T19:27:08.770Z sequelize:sql:sqlite Executed (default): INSERT INTO `beer_users` SELECT `created_at`, `updated_at`, `user_id`, `beer_id` FROM `beer_users_backup`;
+2025-12-19T19:27:08.770Z sequelize:sql:sqlite Executing (default): DROP TABLE `beer_users_backup`;
+2025-12-19T19:27:08.818Z sequelize:sql:sqlite Executed (default): DROP TABLE `beer_users_backup`;
+2025-12-19T19:27:08.818Z sequelize:sql:sqlite Executing (default): PRAGMA TABLE_INFO(`beer_users`);
+2025-12-19T19:27:08.819Z sequelize:sql:sqlite Executed (default): PRAGMA TABLE_INFO(`beer_users`);
+2025-12-19T19:27:08.820Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`beer_users`)
+2025-12-19T19:27:08.821Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`beer_users`)
+2025-12-19T19:27:08.821Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_1`)
+2025-12-19T19:27:08.821Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_2`)
+2025-12-19T19:27:08.821Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_3`)
+2025-12-19T19:27:08.822Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_1`)
+2025-12-19T19:27:08.822Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_2`)
+2025-12-19T19:27:08.822Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_3`)
+2025-12-19T19:27:08.822Z sequelize:sql:sqlite Executing (default): PRAGMA foreign_key_list(`beer_users`)
+2025-12-19T19:27:08.823Z sequelize:sql:sqlite Executed (default): PRAGMA foreign_key_list(`beer_users`)
+2025-12-19T19:27:08.823Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beer_users_backup` (`created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `user_id` INTEGER NOT NULL UNIQUE REFERENCES `users` (`id`), `beer_id` INTEGER NOT NULL UNIQUE REFERENCES `beers` (`id`), PRIMARY KEY (`user_id`, `beer_id`));
+2025-12-19T19:27:08.876Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beer_users_backup` (`created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `user_id` INTEGER NOT NULL UNIQUE REFERENCES `users` (`id`), `beer_id` INTEGER NOT NULL UNIQUE REFERENCES `beers` (`id`), PRIMARY KEY (`user_id`, `beer_id`));
+2025-12-19T19:27:08.876Z sequelize:sql:sqlite Executing (default): INSERT INTO `beer_users_backup` SELECT `created_at`, `updated_at`, `user_id`, `beer_id` FROM `beer_users`;
+2025-12-19T19:27:08.877Z sequelize:sql:sqlite Executed (default): INSERT INTO `beer_users_backup` SELECT `created_at`, `updated_at`, `user_id`, `beer_id` FROM `beer_users`;
+2025-12-19T19:27:08.877Z sequelize:sql:sqlite Executing (default): DROP TABLE `beer_users`;
+2025-12-19T19:27:08.926Z sequelize:sql:sqlite Executed (default): DROP TABLE `beer_users`;
+2025-12-19T19:27:08.926Z sequelize:sql:sqlite Executing (default): CREATE TABLE IF NOT EXISTS `beer_users` (`created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `user_id` INTEGER NOT NULL UNIQUE REFERENCES `users` (`id`), `beer_id` INTEGER NOT NULL UNIQUE REFERENCES `beers` (`id`), PRIMARY KEY (`user_id`, `beer_id`));
+2025-12-19T19:27:08.976Z sequelize:sql:sqlite Executed (default): CREATE TABLE IF NOT EXISTS `beer_users` (`created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, `user_id` INTEGER NOT NULL UNIQUE REFERENCES `users` (`id`), `beer_id` INTEGER NOT NULL UNIQUE REFERENCES `beers` (`id`), PRIMARY KEY (`user_id`, `beer_id`));
+2025-12-19T19:27:08.977Z sequelize:sql:sqlite Executing (default): INSERT INTO `beer_users` SELECT `created_at`, `updated_at`, `user_id`, `beer_id` FROM `beer_users_backup`;
+2025-12-19T19:27:08.977Z sequelize:sql:sqlite Executed (default): INSERT INTO `beer_users` SELECT `created_at`, `updated_at`, `user_id`, `beer_id` FROM `beer_users_backup`;
+2025-12-19T19:27:08.978Z sequelize:sql:sqlite Executing (default): DROP TABLE `beer_users_backup`;
+2025-12-19T19:27:09.026Z sequelize:sql:sqlite Executed (default): DROP TABLE `beer_users_backup`;
+2025-12-19T19:27:09.026Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_LIST(`beer_users`)
+2025-12-19T19:27:09.027Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_LIST(`beer_users`)
+2025-12-19T19:27:09.027Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_1`)
+2025-12-19T19:27:09.027Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_2`)
+2025-12-19T19:27:09.027Z sequelize:sql:sqlite Executing (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_3`)
+2025-12-19T19:27:09.027Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_1`)
+2025-12-19T19:27:09.028Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_2`)
+2025-12-19T19:27:09.028Z sequelize:sql:sqlite Executed (default): PRAGMA INDEX_INFO(`sqlite_autoindex_beer_users_3`)

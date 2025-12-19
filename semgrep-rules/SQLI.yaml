@@ -1,0 +1,12 @@
+rules:
+  - id: flexible-sqli-check
+    languages: [javascript]
+    message: "Potential SQL Injection: Variable detected inside raw SQL query function."
+    severity: ERROR
+    pattern-either:
+      
+      - pattern: "$DB.query($QUERY)"
+      - pattern: "$DB.execute($QUERY)"
+      
+      - pattern: "$DB.query(... + $VAR + ...)"
+      - pattern: "$DB.query(`...${$VAR}...`)"

@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /v1/
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Allow: /
